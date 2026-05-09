@@ -22,6 +22,9 @@ export function StudioReviewers({ newsletter, issue }: Props) {
   const isInReview = !isPublished && step > 0 && step <= totalSteps;
   const isDrafting = !isPublished && step === 0;
 
+  const activeReviewer = isInReview ? sorted.find((r) => r.step === step) : undefined;
+  const firstReviewer = sorted[0];
+
   const stageLabel = computeStageLabel({
     isPublished,
     isReadyToPush,
@@ -29,8 +32,10 @@ export function StudioReviewers({ newsletter, issue }: Props) {
     isDrafting,
     step,
     totalSteps,
-    activeRole: isInReview ? sorted.find((r) => r.step === step)?.role : undefined,
+    activeRole: activeReviewer?.role,
   });
+
+  const firstName = (full?: string) => full?.split(" ")[0] ?? "";
 
   return (
     <div className="px-4 pb-4">
@@ -66,21 +71,21 @@ export function StudioReviewers({ newsletter, issue }: Props) {
           </button>
         )}
 
-        {isInReview && (
+        {isInReview && activeReviewer && (
           <button
             onClick={() => approveIssue(newsletter.id, issue.id)}
             className="w-full bg-accent py-2 text-[12px] font-medium text-white"
           >
-            Approve this stage
+            Approve as {firstName(activeReviewer.name)}
           </button>
         )}
 
-        {isDrafting && sorted.length > 0 && (
+        {isDrafting && sorted.length > 0 && firstReviewer && (
           <button
             onClick={() => submitForReview(newsletter.id, issue.id)}
             className="w-full bg-accent py-2 text-[12px] font-medium text-white"
           >
-            Submit for review
+            Submit to {firstName(firstReviewer.name)} for review
           </button>
         )}
 
