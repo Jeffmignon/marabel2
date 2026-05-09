@@ -2,6 +2,8 @@
 
 import type { DocSection, Issue, Newsletter } from "@/context/WorkspaceContext";
 import { EditableText } from "./EditableText";
+import { Download } from "./Icons";
+import { downloadIssueAsDoc } from "@/lib/exportDoc";
 
 interface IssueDocumentProps {
   newsletter: Newsletter;
@@ -48,6 +50,15 @@ export function IssueDocument({
           )}
         </div>
         <div className="flex items-center gap-2">
+          <button
+            onClick={() => downloadIssueAsDoc(newsletter, issue, sections)}
+            disabled={isEmpty}
+            className="inline-flex items-center gap-1.5 border border-line bg-paper px-2.5 py-1 text-[12px] text-ink-2 transition-colors hover:bg-veil hover:text-ink disabled:opacity-40 disabled:hover:bg-paper disabled:hover:text-ink-2"
+            title={isEmpty ? "Nothing to download yet" : "Download as Word document"}
+          >
+            <Download width={12} height={12} />
+            Download
+          </button>
           <StatusPill status={issue.status} />
         </div>
       </div>
