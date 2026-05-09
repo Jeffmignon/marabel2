@@ -17,16 +17,30 @@ export function StudioReviewers({ newsletter, issue }: Props) {
   const totalSteps = sorted.length;
   const step = issue.approvalStep ?? 0;
 
-  // Effective state.
   const isPublished = issue.status === "published";
   const isReadyToPush = !isPublished && step > totalSteps && totalSteps > 0;
   const isInReview = !isPublished && step > 0 && step <= totalSteps;
   const isDrafting = !isPublished && step === 0;
 
-  const activeReviewer = isInReview ? sorted.find((r) => r.step === step) : null;
+  const stageLabel = computeStageLabel({
+    isPublished,
+    isReadyToPush,
+    isInReview,
+    isDrafting,
+    step,
+    totalSteps,
+    activeRole: isInReview ? sorted.find((r) => r.step === step)?.role : undefined,
+  });
 
   return (
     <div className="px-4 pb-4">
+      {/* Stage label — primary signal */}
+      <div className="mb-4">
+        <div className="text-[10px] uppercase tracking-[0.12em] text-ink-3">Stage</div>
+        <div className="mt-1 text-[14px] font-medium text-ink">{stageLabel}</div>
+      </div>
+
+      {/* Pipeline visualization — no names, no emails */}
       {sorted.length > 0 ? (
         <Pipeline reviewers={sorted} step={step} isPublished={isPublished} />
       ) : (
@@ -35,48 +49,8 @@ export function StudioReviewers({ newsletter, issue }: Props) {
         </div>
       )}
 
-      {sorted.length > 0 && (
-        <ul className="mt-4 border-t border-line pt-2">
-          {sorted.map((r) => (
-            <li key={r.id} className="py-1.5 text-[13px]">
-              <div className="flex items-baseline gap-2">
-                <span className="tabular shrink-0 text-[10px] text-ink-3">{r.step}.</span>
-                <span className="truncate text-ink">{r.name}</span>
-                <span
-                  className={`shrink-0 text-[9px] uppercase tracking-wider ${
-                    r.role === "Editor" ? "text-accent" : "text-ink-3"
-                  }`}
-                >
-                  {r.role}
-                </span>
-              </div>
-              <div className="ml-4 truncate text-[11px] text-ink-2">{r.email}</div>
-            </li>
-          ))}
-        </ul>
-      )}
-
-      {adding ? (
-        <AddReviewerForm
-          nextStep={sorted.length + 1}
-          hasEditor={sorted.some((r) => r.role === "Editor")}
-          onCancel={() => setAdding(false)}
-          onSubmit={(reviewer) => {
-            addReviewer(newsletter.id, reviewer);
-            setAdding(false);
-          }}
-        />
-      ) : (
-        <button
-          onClick={() => setAdding(true)}
-          className="mt-3 text-[12px] text-accent hover:underline"
-        >
-          + Add reviewer
-        </button>
-      )}
-
       {/* Action button changes based on approval state. */}
-      <div className="mt-4">
+      <div className="mt-5">
         {isPublished && (
           <div className="flex items-center justify-center border border-line bg-emerald-tint py-2 text-[12px] font-medium text-emerald">
             ✓ Published
@@ -92,12 +66,12 @@ export function StudioReviewers({ newsletter, issue }: Props) {
           </button>
         )}
 
-        {isInReview && activeReviewer && (
+        {isInReview && (
           <button
             onClick={() => approveIssue(newsletter.id, issue.id)}
             className="w-full bg-accent py-2 text-[12px] font-medium text-white"
           >
-            Approve as {activeReviewer.name.split(" ")[0]}
+            Approve this stage
           </button>
         )}
 
@@ -116,8 +90,50 @@ export function StudioReviewers({ newsletter, issue }: Props) {
           </div>
         )}
       </div>
+
+      {/* Adding more reviewers — minimal affordance */}
+      <div className="mt-3">
+        {adding ? (
+          <AddReviewerForm
+            nextStep={sorted.length + 1}
+            hasEditor={sorted.some((r) => r.role === "Editor")}
+            onCancel={() => setAdding(false)}
+            onSubmit={(reviewer) => {
+              addReviewer(newsletter.id, reviewer);
+              setAdding(false);
+            }}
+          />
+        ) : (
+          <button
+            onClick={() => setAdding(true)}
+            className="text-[12px] text-ink-3 hover:text-accent"
+          >
+            + Add a reviewer
+          </button>
+        )}
+      </div>
     </div>
   );
+}
+
+function computeStageLabel(s: {
+  isPublished: boolean;
+  isReadyToPush: boolean;
+  isInReview: boolean;
+  isDrafting: boolean;
+  step: number;
+  totalSteps: number;
+  activeRole?: Reviewer["role"];
+}): string {
+  if (s.isPublished) return "Published";
+  if (s.isReadyToPush) return "Approved · ready to push";
+  if (s.isInReview) {
+    const phase = s.activeRole === "Editor" ? "Final review" : "In review";
+    return `${phase} · stage ${s.step} of ${s.totalSteps}`;
+  }
+  if (s.isDrafting && s.totalSteps === 0) return "Drafting · no reviewers";
+  if (s.isDrafting) return "Drafting";
+  return "—";
 }
 
 function AddReviewerForm({
@@ -151,7 +167,7 @@ function AddReviewerForm({
   return (
     <form
       onSubmit={handleSubmit}
-      className="mt-3 space-y-2 border border-line bg-chrome p-3"
+      className="space-y-2 border border-line bg-chrome p-3"
     >
       <input
         autoFocus
@@ -230,9 +246,6 @@ function Pipeline({
                 {done ? "✓" : r.step}
               </div>
               <div className="w-full text-center">
-                <div className="truncate text-[11px] text-ink">
-                  {r.name.split(" ")[0]}
-                </div>
                 <div className="text-[9px] uppercase tracking-wider text-ink-3">
                   {r.role}
                 </div>
@@ -241,7 +254,7 @@ function Pipeline({
           );
         })}
       </div>
-      <div className="mx-9 -mt-[34px] h-px bg-line-2" />
+      <div className="mx-9 -mt-[28px] h-px bg-line-2" />
     </div>
   );
 }
