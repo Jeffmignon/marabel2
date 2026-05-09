@@ -55,7 +55,7 @@ export function StudioReviewers({ newsletter, issue }: Props) {
       )}
 
       {/* Action button changes based on approval state. */}
-      <div className="mt-5">
+      <div className="mt-8 border-t border-line pt-4">
         {isPublished && (
           <div className="flex items-center justify-center border border-line bg-emerald-tint py-2 text-[12px] font-medium text-emerald">
             ✓ Published
@@ -259,7 +259,7 @@ function Pipeline({
           );
         })}
       </div>
-      <div className="mx-9 -mt-[28px] h-px bg-line-2" />
+      <div className="mx-9 -mt-[36px] h-px bg-line-2" />
     </div>
   );
 }
