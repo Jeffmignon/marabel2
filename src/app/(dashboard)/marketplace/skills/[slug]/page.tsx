@@ -58,10 +58,10 @@ export default function SkillDetailPage({
         <div>
           <div className="flex items-center gap-2">
             <SkillTypeTag />
-            <span className="text-[10px] uppercase tracking-[0.14em] text-ink-3">
+            <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-ink-2">
               {skill.category}
             </span>
-            <span className="text-[10px] uppercase tracking-[0.14em] text-ink-3">
+            <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-ink-2">
               · Last updated {skill.lastUpdated}
             </span>
           </div>
@@ -72,7 +72,11 @@ export default function SkillDetailPage({
             href={`/marketplace/authors/${author.handle}`}
             className="mt-4 inline-flex items-center gap-3 hover:opacity-90"
           >
-            <AuthorAvatar initials={author.initials} size={32} />
+            <AuthorAvatar
+              initials={author.initials}
+              photoUrl={author.photoUrl}
+              size={44}
+            />
             <span className="text-[14px] text-ink">{author.name}</span>
             <span className="text-[12px] text-ink-3">{author.headline}</span>
           </Link>
@@ -89,7 +93,7 @@ export default function SkillDetailPage({
             <SectionHead label="Scope" />
             <div className="mt-3 grid grid-cols-1 gap-px overflow-hidden border border-line bg-line md:grid-cols-2">
               <div className="bg-paper p-5">
-                <div className="text-[10px] uppercase tracking-[0.14em] text-ink-3">
+                <div className="text-[11px] font-medium uppercase tracking-[0.12em] text-ink-2">
                   In scope
                 </div>
                 <ul className="mt-2 flex flex-wrap gap-1.5">
@@ -104,7 +108,7 @@ export default function SkillDetailPage({
                 </ul>
               </div>
               <div className="bg-paper p-5">
-                <div className="text-[10px] uppercase tracking-[0.14em] text-ink-3">
+                <div className="text-[11px] font-medium uppercase tracking-[0.12em] text-ink-2">
                   Out of scope
                 </div>
                 <ul className="mt-2 flex flex-wrap gap-1.5">
@@ -148,13 +152,13 @@ export default function SkillDetailPage({
             <section>
               <SectionHead label="Sample query" />
               <div className="mt-3 border border-line bg-paper p-5">
-                <div className="text-[10px] uppercase tracking-[0.14em] text-ink-3">
+                <div className="text-[11px] font-medium uppercase tracking-[0.12em] text-ink-2">
                   Query
                 </div>
                 <div className="mt-1 text-[14px] text-ink">
                   {skill.sampleQueries[0].q}
                 </div>
-                <div className="mt-5 text-[10px] uppercase tracking-[0.14em] text-ink-3">
+                <div className="mt-5 text-[11px] font-medium uppercase tracking-[0.12em] text-ink-2">
                   Response (source-grounded)
                 </div>
                 <p
@@ -170,9 +174,9 @@ export default function SkillDetailPage({
             </section>
           ) : null}
 
-          <section className="border border-line bg-chrome p-5 text-[12px] leading-[1.6] text-ink-2">
-            <div className="text-[10px] uppercase tracking-[0.14em] text-ink-3">
-              Trust footer
+          <section className="border border-line bg-chrome p-5 text-[13px] leading-[1.65] text-ink-2">
+            <div className="text-[11px] font-medium uppercase tracking-[0.12em] text-ink-2">
+              Trust & coverage
             </div>
             <p className="mt-2">
               All source materials are attested as licensed by the author.
@@ -181,12 +185,19 @@ export default function SkillDetailPage({
               Brands subscribe to expertise — Marabel does not generate content
               in {author.name}&apos;s voice or under their byline.
             </p>
+            <p className="mt-3">
+              <strong className="text-ink">IP indemnity included.</strong>{" "}
+              Every active subscription is covered by Marabel&apos;s IP
+              indemnity. Your brand is protected against IP-infringement
+              claims arising from the use of this skill&apos;s licensed source
+              materials.
+            </p>
           </section>
         </main>
 
         <aside className="sticky top-4 flex flex-col gap-4 self-start border border-line bg-paper p-5">
           <div>
-            <div className="text-[10px] uppercase tracking-[0.14em] text-ink-3">
+            <div className="text-[11px] font-medium uppercase tracking-[0.12em] text-ink-2">
               Subscribe
             </div>
             <div className="mt-1 text-[13px] text-ink-2">
@@ -216,7 +227,7 @@ export default function SkillDetailPage({
           />
 
           <div>
-            <div className="text-[10px] uppercase tracking-[0.14em] text-ink-3">
+            <div className="text-[11px] font-medium uppercase tracking-[0.12em] text-ink-2">
               Intended use
             </div>
             <textarea
@@ -267,7 +278,7 @@ export default function SkillDetailPage({
 
 function SectionHead({ label }: { label: string }) {
   return (
-    <h2 className="border-b border-line pb-2 text-[10px] uppercase tracking-[0.16em] text-ink-3">
+    <h2 className="border-b border-line pb-2 text-[11px] font-medium uppercase tracking-[0.12em] text-ink-2">
       {label}
     </h2>
   );

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { use } from "react";
+import { use, useState } from "react";
 import { notFound } from "next/navigation";
 import {
   SUBSCRIPTIONS,
@@ -11,6 +11,7 @@ import {
 } from "@/data/marketplace";
 import { StatusPill } from "@/components/marketplace/StatusPill";
 import { UtilizationBar } from "@/components/marketplace/UtilizationBar";
+import { RevokeConfirm } from "@/components/marketplace/RevokeConfirm";
 
 const TABS = ["Review", "Sources", "Pricing", "Access"];
 
@@ -21,8 +22,13 @@ export default function SkillAccessPage({
 }) {
   const { id } = use(params);
   const skill = findSkill(id);
+  const [revoked, setRevoked] = useState<Set<string>>(new Set());
+  const [pendingRevoke, setPendingRevoke] = useState<string | null>(null);
   if (!skill) return notFound();
   const subs = SUBSCRIPTIONS.filter((s) => s.skillId === skill.id);
+  const pendingBrand = pendingRevoke
+    ? findBrand(subs.find((s) => s.id === pendingRevoke)?.brandId ?? "")
+    : null;
 
   return (
     <div className="mx-auto h-full max-w-[1200px] overflow-y-auto px-10 py-10">
@@ -61,7 +67,7 @@ export default function SkillAccessPage({
 
       <section className="mt-8">
         <div className="mb-3 flex items-baseline justify-between">
-          <h2 className="text-[10px] uppercase tracking-[0.16em] text-ink-3">
+          <h2 className="text-[11px] font-medium uppercase tracking-[0.12em] text-ink-2">
             Brands subscribed to this skill
           </h2>
           <button className="text-[11px] text-ink-3 hover:text-ink">
@@ -75,7 +81,7 @@ export default function SkillAccessPage({
           </div>
         ) : (
           <div className="border border-line bg-paper">
-            <div className="grid grid-cols-[1.4fr_0.8fr_1.2fr_0.8fr_0.6fr_0.6fr] gap-3 border-b border-line bg-chrome px-5 py-3 text-[10px] uppercase tracking-[0.14em] text-ink-3">
+            <div className="grid grid-cols-[1.4fr_0.8fr_1.2fr_0.8fr_0.6fr_0.6fr] gap-3 border-b border-line bg-chrome px-5 py-3 text-[11px] font-medium uppercase tracking-[0.12em] text-ink-2">
               <div>Brand</div>
               <div>Plan</div>
               <div>Usage</div>
@@ -86,14 +92,23 @@ export default function SkillAccessPage({
             {subs.map((s) => {
               const brand = findBrand(s.brandId);
               if (!brand) return null;
+              const isRevoked = revoked.has(s.id);
               return (
                 <div
                   key={s.id}
-                  className="grid grid-cols-[1.4fr_0.8fr_1.2fr_0.8fr_0.6fr_0.6fr] items-center gap-3 border-b border-line px-5 py-4 last:border-b-0"
+                  className={`grid grid-cols-[1.4fr_0.8fr_1.2fr_0.8fr_0.6fr_0.8fr] items-center gap-3 border-b border-line px-5 py-4 last:border-b-0 ${
+                    isRevoked ? "bg-chrome opacity-70" : ""
+                  }`}
                 >
                   <div>
-                    <div className="text-[13px] text-ink">{brand.name}</div>
-                    <div className="text-[11px] text-ink-3">
+                    <div
+                      className={`text-[13px] text-ink ${
+                        isRevoked ? "line-through" : ""
+                      }`}
+                    >
+                      {brand.name}
+                    </div>
+                    <div className="text-[12px] text-ink-2">
                       {brand.category}
                     </div>
                   </div>
@@ -112,20 +127,29 @@ export default function SkillAccessPage({
                   <div>
                     <StatusPill
                       tone={
-                        s.status === "active"
-                          ? "emerald"
-                          : s.status === "pending"
-                          ? "amber"
-                          : "neutral"
+                        isRevoked
+                          ? "rose"
+                          : s.status === "active"
+                            ? "emerald"
+                            : s.status === "pending"
+                              ? "amber"
+                              : "neutral"
                       }
                     >
-                      {s.status}
+                      {isRevoked ? "revoked" : s.status}
                     </StatusPill>
                   </div>
                   <div className="text-right">
-                    <button className="text-[11px] text-ink-3 hover:text-rose">
-                      Pause
-                    </button>
+                    {!isRevoked ? (
+                      <button
+                        onClick={() => setPendingRevoke(s.id)}
+                        className="text-[12px] text-rose hover:underline"
+                      >
+                        Revoke
+                      </button>
+                    ) : (
+                      <span className="text-[11px] text-ink-3">Revoked</span>
+                    )}
                   </div>
                 </div>
               );
@@ -134,11 +158,30 @@ export default function SkillAccessPage({
         )}
       </section>
 
-      <section className="mt-8 border border-line bg-chrome p-5 text-[12px] leading-[1.55] text-ink-2">
-        Approvals are granular: you can approve a brand for this skill only, or
-        for all your current and future skills. Refusals are logged but private
-        to you.
+      <section className="mt-8 border border-line bg-chrome p-5 text-[13px] leading-[1.6] text-ink-2">
+        Access is granular. You can revoke a brand from this skill only, or
+        from <Link href="/marketplace/studio/brands" className="text-accent underline">
+          all of your skills at once
+        </Link>. Revoking stops billing and removes runtime access immediately.
       </section>
+
+      <RevokeConfirm
+        open={pendingRevoke !== null}
+        title={
+          pendingBrand
+            ? `Revoke ${pendingBrand.name} from this skill?`
+            : "Revoke this subscription?"
+        }
+        description="The brand will lose runtime access to this skill, and billing will stop immediately. They can re-request access at any time."
+        confirmLabel="Revoke access"
+        onConfirm={() => {
+          if (pendingRevoke) {
+            setRevoked((curr) => new Set(curr).add(pendingRevoke));
+          }
+          setPendingRevoke(null);
+        }}
+        onCancel={() => setPendingRevoke(null)}
+      />
     </div>
   );
 }

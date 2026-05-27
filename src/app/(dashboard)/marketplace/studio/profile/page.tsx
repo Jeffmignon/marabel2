@@ -126,11 +126,15 @@ export default function ProfilePage() {
         </main>
 
         <aside className="self-start border border-line bg-paper p-5">
-          <div className="text-[10px] uppercase tracking-[0.14em] text-ink-3">
+          <div className="text-[11px] font-medium uppercase tracking-[0.12em] text-ink-2">
             Public preview
           </div>
           <div className="mt-4 flex items-center gap-3">
-            <AuthorAvatar initials={author.initials} size={48} />
+            <AuthorAvatar
+              initials={author.initials}
+              photoUrl={author.photoUrl}
+              size={56}
+            />
             <div>
               <div className="text-[15px] font-medium text-ink">{name}</div>
               <div className="text-[12px] text-ink-3">{headline}</div>
@@ -150,7 +154,7 @@ export default function ProfilePage() {
 
 function SectionHead({ label }: { label: string }) {
   return (
-    <h2 className="border-b border-line pb-2 text-[10px] uppercase tracking-[0.16em] text-ink-3">
+    <h2 className="border-b border-line pb-2 text-[11px] font-medium uppercase tracking-[0.12em] text-ink-2">
       {label}
     </h2>
   );
@@ -165,7 +169,7 @@ function Field({
 }) {
   return (
     <label className="flex flex-col">
-      <span className="text-[10px] uppercase tracking-[0.14em] text-ink-3">
+      <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-ink-2">
         {label}
       </span>
       <div className="mt-1.5">{children}</div>
@@ -184,7 +188,7 @@ function SplitField({
 }) {
   return (
     <label className="border border-line bg-paper p-3">
-      <div className="text-[10px] uppercase tracking-[0.14em] text-ink-3">
+      <div className="text-[11px] font-medium uppercase tracking-[0.12em] text-ink-2">
         {label}
       </div>
       <div className="mt-2 flex items-baseline gap-1">

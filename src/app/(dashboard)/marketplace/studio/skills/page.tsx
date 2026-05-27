@@ -53,7 +53,7 @@ export default function StudioSkillsListPage() {
       </div>
 
       <div className="border border-line bg-paper">
-        <div className="grid grid-cols-[2fr_0.8fr_0.6fr_0.8fr_0.8fr_0.8fr_0.6fr] gap-3 border-b border-line bg-chrome px-5 py-3 text-[10px] uppercase tracking-[0.14em] text-ink-3">
+        <div className="grid grid-cols-[2fr_0.8fr_0.6fr_0.8fr_0.8fr_0.8fr_0.6fr] gap-3 border-b border-line bg-chrome px-5 py-3 text-[11px] font-medium uppercase tracking-[0.12em] text-ink-2">
           <div>Skill</div>
           <div>Category</div>
           <div className="text-right">Sources</div>

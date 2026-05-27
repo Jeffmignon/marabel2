@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 const SECTIONS = [
   { href: "/marketplace/studio", label: "Overview", exact: true },
   { href: "/marketplace/studio/skills", label: "Skills" },
+  { href: "/marketplace/studio/brands", label: "Brands" },
   { href: "/marketplace/studio/revenue", label: "Revenue" },
   { href: "/marketplace/studio/inbox", label: "Inbox" },
   { href: "/marketplace/studio/profile", label: "Profile" },
@@ -16,7 +17,7 @@ export function StudioRail() {
   return (
     <aside className="flex h-full w-[220px] shrink-0 flex-col border-r border-line bg-chrome">
       <div className="border-b border-line px-5 py-4">
-        <div className="text-[10px] uppercase tracking-[0.18em] text-ink-3">
+        <div className="text-[11px] font-medium uppercase tracking-[0.14em] text-ink-2">
           Author Studio
         </div>
         <div className="mt-1 text-[14px] font-medium text-ink">

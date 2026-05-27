@@ -69,7 +69,7 @@ export default function SkillPricingPage({
       </nav>
 
       <section className="mt-8">
-        <h2 className="text-[10px] uppercase tracking-[0.16em] text-ink-3">
+        <h2 className="text-[11px] font-medium uppercase tracking-[0.12em] text-ink-2">
           Choose a pricing package
         </h2>
         <div className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-3">
@@ -88,7 +88,7 @@ export default function SkillPricingPage({
       </section>
 
       <section className="mt-8">
-        <h2 className="text-[10px] uppercase tracking-[0.16em] text-ink-3">
+        <h2 className="text-[11px] font-medium uppercase tracking-[0.12em] text-ink-2">
           Token tier ladder
         </h2>
         <p className="mt-2 text-[12px] text-ink-2">
@@ -101,7 +101,7 @@ export default function SkillPricingPage({
       </section>
 
       <section className="mt-8">
-        <h2 className="text-[10px] uppercase tracking-[0.16em] text-ink-3">
+        <h2 className="text-[11px] font-medium uppercase tracking-[0.12em] text-ink-2">
           Payout — projection at {pkgInfo.name} base
         </h2>
         <p className="mt-2 text-[12px] text-ink-2">

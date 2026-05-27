@@ -95,7 +95,7 @@ export default function RevenuePage() {
       <section className="mb-10">
         <SectionHead label="Brands using your skills" />
         <div className="mt-3 border border-line bg-paper">
-          <div className="grid grid-cols-[1.4fr_1fr_0.6fr_1.2fr_0.6fr_0.6fr] gap-3 border-b border-line bg-chrome px-5 py-3 text-[10px] uppercase tracking-[0.14em] text-ink-3">
+          <div className="grid grid-cols-[1.4fr_1fr_0.6fr_1.2fr_0.6fr_0.6fr] gap-3 border-b border-line bg-chrome px-5 py-3 text-[11px] font-medium uppercase tracking-[0.12em] text-ink-2">
             <div>Brand</div>
             <div>Skill</div>
             <div>Tier</div>
@@ -146,7 +146,7 @@ export default function RevenuePage() {
 
 function SectionHead({ label }: { label: string }) {
   return (
-    <h2 className="border-b border-line pb-2 text-[10px] uppercase tracking-[0.16em] text-ink-3">
+    <h2 className="border-b border-line pb-2 text-[11px] font-medium uppercase tracking-[0.12em] text-ink-2">
       {label}
     </h2>
   );

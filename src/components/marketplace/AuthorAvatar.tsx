@@ -1,10 +1,33 @@
 export function AuthorAvatar({
   initials,
+  photoUrl,
   size = 32,
 }: {
   initials: string;
+  photoUrl?: string;
   size?: number;
 }) {
+  if (photoUrl) {
+    return (
+      <span
+        aria-hidden
+        className="inline-block shrink-0 overflow-hidden rounded-full border border-line bg-chrome"
+        style={{ width: size, height: size }}
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={photoUrl}
+          alt=""
+          width={size}
+          height={size}
+          loading="lazy"
+          className="h-full w-full object-cover"
+          style={{ filter: "grayscale(100%) contrast(1.04)" }}
+        />
+      </span>
+    );
+  }
+
   return (
     <span
       aria-hidden

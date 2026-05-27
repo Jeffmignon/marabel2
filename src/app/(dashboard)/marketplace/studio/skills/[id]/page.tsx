@@ -175,7 +175,7 @@ function ReviewWorkspace({ skill }: { skill: Skill }) {
 
       <aside className="border border-line bg-paper">
         <div className="border-b border-line px-5 py-3">
-          <div className="text-[10px] uppercase tracking-[0.14em] text-ink-3">
+          <div className="text-[11px] font-medium uppercase tracking-[0.12em] text-ink-2">
             Test console
           </div>
           <input
@@ -190,11 +190,11 @@ function ReviewWorkspace({ skill }: { skill: Skill }) {
           {sample ? (
             <>
               <ExpertiseStatement>{skill.expertise}</ExpertiseStatement>
-              <div className="mt-5 text-[10px] uppercase tracking-[0.14em] text-ink-3">
+              <div className="mt-5 text-[11px] font-medium uppercase tracking-[0.12em] text-ink-2">
                 Sample query
               </div>
               <p className="mt-2 text-[13px] text-ink">{sample.q}</p>
-              <div className="mt-4 text-[10px] uppercase tracking-[0.14em] text-ink-3">
+              <div className="mt-4 text-[11px] font-medium uppercase tracking-[0.12em] text-ink-2">
                 Response
               </div>
               <p
@@ -220,7 +220,7 @@ function ReviewWorkspace({ skill }: { skill: Skill }) {
 
 function SectionHead({ label }: { label: string }) {
   return (
-    <h2 className="border-b border-line pb-2 text-[10px] uppercase tracking-[0.16em] text-ink-3">
+    <h2 className="border-b border-line pb-2 text-[11px] font-medium uppercase tracking-[0.12em] text-ink-2">
       {label}
     </h2>
   );

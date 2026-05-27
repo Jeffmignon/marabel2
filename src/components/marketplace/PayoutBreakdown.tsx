@@ -16,7 +16,7 @@ export function PayoutBreakdown({
   return (
     <div className="border border-line bg-paper">
       <div className="border-b border-line px-5 py-3">
-        <div className="text-[10px] uppercase tracking-[0.14em] text-ink-3">
+        <div className="text-[11px] font-medium uppercase tracking-[0.12em] text-ink-2">
           Payout breakdown
         </div>
         <div className="mt-1 tabular text-[18px] text-ink">

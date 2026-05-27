@@ -87,7 +87,7 @@ export default function StudioOverviewPage() {
       <section className="mb-16">
         <SectionHead label="Your skills" link="/marketplace/studio/skills" />
         <div className="border border-line bg-paper">
-          <div className="grid grid-cols-[2fr_1fr_0.6fr_0.8fr_0.8fr] gap-3 border-b border-line bg-chrome px-5 py-3 text-[10px] uppercase tracking-[0.14em] text-ink-3">
+          <div className="grid grid-cols-[2fr_1fr_0.6fr_0.8fr_0.8fr] gap-3 border-b border-line bg-chrome px-5 py-3 text-[11px] font-medium uppercase tracking-[0.12em] text-ink-2">
             <div>Skill</div>
             <div>Category</div>
             <div className="text-right">Subs</div>
@@ -134,7 +134,7 @@ export default function StudioOverviewPage() {
 function SectionHead({ label, link }: { label: string; link?: string }) {
   return (
     <div className="mb-4 flex items-baseline justify-between border-b border-line pb-2">
-      <h2 className="text-[10px] uppercase tracking-[0.16em] text-ink-3">
+      <h2 className="text-[11px] font-medium uppercase tracking-[0.12em] text-ink-2">
         {label}
       </h2>
       {link ? (

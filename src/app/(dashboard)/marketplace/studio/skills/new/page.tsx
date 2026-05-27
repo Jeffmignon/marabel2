@@ -118,7 +118,7 @@ export default function NewSkillFlowPage() {
 
           {step === 2 ? (
             <div className="border border-line bg-paper p-6">
-              <div className="text-[10px] uppercase tracking-[0.14em] text-ink-3">
+              <div className="text-[11px] font-medium uppercase tracking-[0.12em] text-ink-2">
                 Test console
               </div>
               <p className="mt-2 text-[13px] text-ink-2">
@@ -134,7 +134,7 @@ export default function NewSkillFlowPage() {
 
           {step === 3 ? (
             <div className="border border-line bg-paper p-6">
-              <div className="text-[10px] uppercase tracking-[0.14em] text-ink-3">
+              <div className="text-[11px] font-medium uppercase tracking-[0.12em] text-ink-2">
                 Pre-flight
               </div>
               <ul className="mt-3 flex flex-col gap-2 text-[13px] text-ink-2">
@@ -170,11 +170,11 @@ export default function NewSkillFlowPage() {
       </main>
 
       <aside className="sticky top-4 self-start border border-line bg-paper p-5">
-        <div className="text-[10px] uppercase tracking-[0.14em] text-ink-3">
+        <div className="text-[11px] font-medium uppercase tracking-[0.12em] text-ink-2">
           Preview
         </div>
         <div className="mt-4 border-l-2 border-accent pl-3">
-          <div className="text-[10px] uppercase tracking-[0.14em] text-ink-3">
+          <div className="text-[11px] font-medium uppercase tracking-[0.12em] text-ink-2">
             Expertise Skill · {category}
           </div>
           <div className="mt-1 text-[16px] font-medium text-ink">
@@ -200,7 +200,7 @@ function Field({
 }) {
   return (
     <label className="flex flex-col">
-      <span className="text-[10px] uppercase tracking-[0.14em] text-ink-3">
+      <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-ink-2">
         {label}
       </span>
       {hint ? (

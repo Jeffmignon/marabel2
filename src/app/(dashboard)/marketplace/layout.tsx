@@ -14,7 +14,7 @@ export default function MarketplaceLayout({ children }: { children: ReactNode })
               marabel<span className="text-ink-3">.</span>
             </span>
           </Link>
-          <span className="hidden text-[10px] uppercase tracking-[0.18em] text-ink-3 md:inline">
+          <span className="hidden text-[11px] font-medium uppercase tracking-[0.14em] text-ink-2 md:inline">
             Authors Marketplace
           </span>
         </div>

@@ -25,7 +25,7 @@ export function TokenTierLadder({
   if (compact) {
     return (
       <div className="flex flex-col">
-        <div className="text-[10px] uppercase tracking-[0.14em] text-ink-3">
+        <div className="text-[11px] font-medium uppercase tracking-[0.12em] text-ink-2">
           Token allowance
         </div>
         <div className="mt-3 flex flex-col gap-2">
@@ -111,7 +111,7 @@ function Cell({
   accent?: boolean;
 }) {
   const base = "px-4 py-3 text-[13px] flex items-center gap-1.5";
-  const headCls = head ? "text-[10px] uppercase tracking-[0.14em] text-ink-3" : "text-ink";
+  const headCls = head ? "text-[11px] font-medium uppercase tracking-[0.12em] text-ink-2" : "text-ink";
   const accentCls = accent ? "bg-accent-tint/40" : "";
   return <div className={`${base} ${headCls} ${accentCls}`}>{children}</div>;
 }

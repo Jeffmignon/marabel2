@@ -28,7 +28,7 @@ export function ApprovalCard({ event }: { event: InboxEvent }) {
         <div className="grid grid-cols-2 gap-px bg-line">
           {brand ? (
             <div className="bg-paper p-4">
-              <div className="text-[10px] uppercase tracking-[0.14em] text-ink-3">
+              <div className="text-[11px] font-medium uppercase tracking-[0.12em] text-ink-2">
                 Brand
               </div>
               <div className="mt-1 text-[13px] text-ink">{brand.name}</div>
@@ -39,7 +39,7 @@ export function ApprovalCard({ event }: { event: InboxEvent }) {
           ) : null}
           {skill ? (
             <div className="bg-paper p-4">
-              <div className="text-[10px] uppercase tracking-[0.14em] text-ink-3">
+              <div className="text-[11px] font-medium uppercase tracking-[0.12em] text-ink-2">
                 Skill
               </div>
               <div className="mt-1 text-[13px] text-ink">{skill.name}</div>

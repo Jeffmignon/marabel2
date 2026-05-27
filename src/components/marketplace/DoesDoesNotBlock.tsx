@@ -8,7 +8,7 @@ export function DoesDoesNotBlock({
   return (
     <section className="border border-line bg-chrome">
       <div className="border-b border-line px-6 py-3">
-        <div className="text-[10px] uppercase tracking-[0.14em] text-ink-3">
+        <div className="text-[11px] font-medium uppercase tracking-[0.12em] text-ink-2">
           Expertise scope
         </div>
         <div className="mt-1 text-[14px] text-ink">

@@ -30,7 +30,11 @@ export default function AuthorPublicProfilePage({
       </Link>
 
       <header className="mt-4 grid grid-cols-1 gap-8 border-b border-line pb-10 lg:grid-cols-[auto_1fr]">
-        <AuthorAvatar initials={author.initials} size={96} />
+        <AuthorAvatar
+          initials={author.initials}
+          photoUrl={author.photoUrl}
+          size={140}
+        />
         <div>
           <div className="text-[11px] uppercase tracking-[0.18em] text-ink-3">
             Author

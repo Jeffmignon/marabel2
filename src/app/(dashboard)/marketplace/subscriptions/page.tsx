@@ -49,7 +49,7 @@ export default function SubscriptionsPage() {
         </div>
       ) : (
         <div className="border border-line bg-paper">
-          <div className="grid grid-cols-[1.4fr_1fr_0.6fr_1.2fr_0.8fr_0.6fr_0.4fr] gap-3 border-b border-line bg-chrome px-5 py-3 text-[10px] uppercase tracking-[0.14em] text-ink-3">
+          <div className="grid grid-cols-[1.4fr_1fr_0.6fr_1.2fr_0.8fr_0.6fr_0.4fr] gap-3 border-b border-line bg-chrome px-5 py-3 text-[11px] font-medium uppercase tracking-[0.12em] text-ink-2">
             <div>Skill</div>
             <div>Author</div>
             <div>Plan</div>
